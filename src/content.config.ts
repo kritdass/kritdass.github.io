@@ -83,8 +83,9 @@ const books = defineCollection({
         const pageCounts = await loadGoodreadsPageCounts(
             books.flatMap(({ bookId }) => bookId ? [bookId] : []),
         );
-        return books.map(({ bookId, ...book }) => ({
+        return books.map(({ bookId, ...book }, order) => ({
             ...book,
+            id: `${String(order).padStart(4, "0")}:${book.id}`,
             pages: bookId ? pageCounts.get(bookId) : undefined,
         }));
     },
