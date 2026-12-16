@@ -91,13 +91,15 @@ const books = defineCollection({
 });
 
 const projectsList = [
+    "ScottyLabs/terrier",
+    "kritdass/bitphylogeny",
+    "ScottyLabs/collar",
+    "cmu-cbus/website",
     "kritdass/kod",
+    "ScottyLabs/doghouse",
     "kritdass/kritdass.github.io",
     "kritdass/pytch",
-    "kritdass/bitphylogeny",
     "SnowballSH/kami",
-    "ScottyLabs/terrier",
-    "ScottyLabs/collar"
 ];
 
 const headers = {
@@ -116,7 +118,7 @@ const projects = defineCollection({
     }),
     loader: async () =>
         Promise.all(
-            projectsList.map(async (project) => {
+            projectsList.map(async (project, order) => {
                 const isScottyLabs = project.toLowerCase().startsWith("scottylabs/");
                 const apiUrl = isScottyLabs
                     ? "https://git.cmu.dev/api/v1"
@@ -143,7 +145,8 @@ const projects = defineCollection({
                 const languagesJson = await languagesResponse.json();
 
                 return {
-                    id: `${isScottyLabs ? "forgejo" : "github"}:${json.id}`,
+                    // Astro sorts collection IDs when serializing the data store.
+                    id: `${String(order).padStart(4, "0")}:${project}`,
                     title: json.name,
                     description: json.description,
                     href: json.html_url,
